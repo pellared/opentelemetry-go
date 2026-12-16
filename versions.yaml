@@ -3,7 +3,7 @@
 
 module-sets:
   stable-v1:
-    version: v1.91374.1-rc.1
+    version: v1.91374.2
     modules:
       - go.opentelemetry.io/otel
       - go.opentelemetry.io/otel/bridge/opencensus
@@ -31,7 +31,7 @@ module-sets:
       - go.opentelemetry.io/otel/metric/x
       - go.opentelemetry.io/otel/sdk/metric/x
   experimental-logs:
-    version: v0.24.0
+    version: v0.91374.2
     modules:
       - go.opentelemetry.io/otel/log/logtest
       - go.opentelemetry.io/otel/sdk/log/logtest
