@@ -3,7 +3,7 @@
 
 module-sets:
   stable-v1:
-    version: v1.48.0
+    version: v1.91374.1-rc.1
     modules:
       - go.opentelemetry.io/otel
       - go.opentelemetry.io/otel/bridge/opencensus
