@@ -17,8 +17,6 @@ with further details in the [versioning policy](VERSIONING.md).
 
 ### Added
 
-- Add `DefaultCardinalityLimit` in `go.opentelemetry.io/otel/sdk/metric`. (#9856)
-- Add experimental `WithBinding` support for `Int64Counter`, `Float64Counter`, `Int64UpDownCounter`, and `Float64UpDownCounter` Sum aggregation in `go.opentelemetry.io/otel/sdk/metric/x`. (#9590)
 - Add the `go.opentelemetry.io/otel/auto/sdk` package to the `go.opentelemetry.io/otel` module.
   It is moved from the `go.opentelemetry.io/auto/sdk` module, which the default global tracer no longer depends on.
   Direct users of `go.opentelemetry.io/auto/sdk` need to update their import.
@@ -33,14 +31,12 @@ with further details in the [versioning policy](VERSIONING.md).
 
 - Prevent deadlocks in `go.opentelemetry.io/otel` when a delegate's `Logger` method requests another logger through the global provider during delegate installation or logger lookup. (#9794)
 - Retry transient OTLP/HTTP network failures, including EOF, connection reset, connection refused, and timeouts, in `go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp`. (#9496)
-- Preserve separator byte counts when overwriting duplicate keys in `Parse` in `go.opentelemetry.io/otel/baggage`, ensuring encoded results stay within the 8192-byte W3C Baggage limit. (#9691)
 - Cancel an in-flight export when the context passed to `Shutdown` is done in `go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc` and `go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp`, instead of blocking until the export finishes. (#9718)
 - Record a copy of the attributes attached to a span link, so a caller that reuses or modifies the `trace.Link` attribute slice after `AddLink` or `trace.WithLinks` no longer changes the recorded span in `go.opentelemetry.io/otel/sdk/trace`. (#9623)
 - Allow unused loggers to be garbage collected and reclaim stale logger cache entries during logger creation in `go.opentelemetry.io/otel/sdk/log`. (#9638)
 - Fix `Logger.Emit` in `go.opentelemetry.io/otel/sdk/log` taking time quadratic in the number of attributes when de-duplicating attribute keys. (#9579)
 - Fix equality for float-slice values containing NaN in `go.opentelemetry.io/otel/attribute` by comparing their raw bits and preserving the original bits when reading them. Float-slice attribute values that differ only by `+0` and `-0` now compare unequal. (#9668)
 - Fix the OTLP exporters to resolve the mTLS client certificate and key independently across the generic and signal-specific environment variable tiers, so that a mixed-tier pair (e.g. a signal-specific certificate with the generic key) is no longer silently dropped. An error is reported when only one of the two is configured. This affects `go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc`, `go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp`, `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc`, and `go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp`. (#9431)
-- Resolve the mTLS client certificate and key environment variables (`OTEL_EXPORTER_OTLP_[LOGS_]CLIENT_CERTIFICATE` and `OTEL_EXPORTER_OTLP_[LOGS_]CLIENT_KEY`) independently in `go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc` and `go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp`, so a signal-specific override can be paired with the generic value instead of requiring both files from the same scope. A lone certificate or key with no counterpart is now reported through the error handler. (#9255)
 - Do not detect numbers in systemd unit names as container IDs with `WithContainerID` in `go.opentelemetry.io/otel/sdk/resource`. (#9628)
   Previously, on hosts that are not containers, numbers from systemd cgroup paths such as `/user.slice/user-1000.slice/session-2.scope` were reported as `container.id`.
   A hex ID with a prefix or a suffix is now detected only if it is 64 characters long.
@@ -60,6 +56,31 @@ with further details in the [versioning policy](VERSIONING.md).
 
 <!-- Released section -->
 <!-- Don't change this section unless doing release -->
+
+## [1.91375.4/0.91375.4/0.91375.5] - 2026-12-17
+
+This coordinated release aligns the stable OpenTelemetry Go API and SDK with the experimental Prometheus metrics exporter and OTLP/HTTP log exporter. The exporter modules use the stable API and SDK versions listed below.
+
+This is a synthetic release rehearsal in the fork. The notes describe selected changes already present in the tested source.
+
+| Module | Module set | Version |
+| --- | --- | --- |
+| `go.opentelemetry.io/otel` | `stable-v1` | `v1.91375.4` |
+| `go.opentelemetry.io/otel/exporters/prometheus` | `experimental-metrics` | `v0.91375.4` |
+| `go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp` | `experimental-logs` | `v0.91375.5` |
+
+### OpenTelemetry Go API and SDK
+
+- Preserve separator byte counts when replacing duplicate baggage keys, so the encoded result stays within the W3C Baggage size limit. ([#9691](https://github.com/open-telemetry/opentelemetry-go/pull/9691))
+- Expose `DefaultCardinalityLimit` from the metric SDK. ([#9856](https://github.com/open-telemetry/opentelemetry-go/pull/9856))
+
+### Prometheus exporter and experimental metrics
+
+- Align the Prometheus exporter with the stable metric SDK. The experimental metric SDK adds `WithBinding` for Sum aggregations of integer and floating-point counters and up-down counters. ([#9590](https://github.com/open-telemetry/opentelemetry-go/pull/9590))
+
+### OTLP/HTTP log exporter and experimental logs
+
+- Resolve the OTLP client certificate and key independently. This lets a logs-specific override use a corresponding generic value, and reports a certificate or key with no counterpart. ([#9255](https://github.com/open-telemetry/opentelemetry-go/pull/9255))
 
 ## [1.48.0/0.70.0/0.24.0/0.1.1] - 2026-12-03
 
@@ -4286,3 +4307,4 @@ It contains api and sdk for trace and meter.
 [trace API]:https://pkg.go.dev/go.opentelemetry.io/otel/trace
 
 [GO-2024-2687]: https://pkg.go.dev/vuln/GO-2024-2687
+[1.91375.4/0.91375.4/0.91375.5]: https://github.com/pellared/opentelemetry-go/compare/v1.91375.2...v1.91375.4
