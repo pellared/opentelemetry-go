@@ -25,11 +25,12 @@ module-sets:
       - go.opentelemetry.io/otel/sdk/metric
       - go.opentelemetry.io/otel/trace
   experimental-metrics:
-    version: v0.70.0
+    version: v0.91376.1
     modules:
       - go.opentelemetry.io/otel/exporters/prometheus
       - go.opentelemetry.io/otel/metric/x
       - go.opentelemetry.io/otel/sdk/metric/x
+      - go.opentelemetry.io/otel/exporters/stdout/releasefixturemetric
   experimental-logs:
     version: v0.24.0
     modules:
