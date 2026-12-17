@@ -61,6 +61,14 @@ with further details in the [versioning policy](VERSIONING.md).
 <!-- Released section -->
 <!-- Don't change this section unless doing release -->
 
+## [0.91376.1] - 2026-12-17
+
+### Initial release in the experimental metrics set
+
+This synthetic release introduces the first tag for the new Go module go.opentelemetry.io/otel/exporters/stdout/releasefixturemetric. The experimental metrics set already carries the intended initial version v0.91376.1 from the earlier preparation commit.
+
+The versioned source exposes the fixture module's release version. This release PR records its first release in the changelog while retaining the prepared module and version declarations.
+
 ## [1.48.0/0.70.0/0.24.0/0.1.1] - 2026-12-03
 
 This release contains the first stable release of the OpenTelemetry Go stdout log exporter.
