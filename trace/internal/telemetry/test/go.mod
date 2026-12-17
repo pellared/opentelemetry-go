@@ -5,7 +5,7 @@ go 1.26.0
 require (
 	github.com/stretchr/testify v1.12.1
 	go.opentelemetry.io/collector/pdata v1.73.0
-	go.opentelemetry.io/otel/trace v1.48.0
+	go.opentelemetry.io/otel/trace v1.91375.4
 )
 
 require (

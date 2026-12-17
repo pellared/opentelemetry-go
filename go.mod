@@ -8,9 +8,9 @@ require (
 	github.com/go-logr/stdr v1.2.2
 	github.com/google/go-cmp v0.7.0
 	github.com/stretchr/testify v1.12.1
-	go.opentelemetry.io/otel/log v1.48.0
-	go.opentelemetry.io/otel/metric v1.48.0
-	go.opentelemetry.io/otel/trace v1.48.0
+	go.opentelemetry.io/otel/log v1.91375.4
+	go.opentelemetry.io/otel/metric v1.91375.4
+	go.opentelemetry.io/otel/trace v1.91375.4
 )
 
 require go.yaml.in/yaml/v3 v3.0.6 // indirect

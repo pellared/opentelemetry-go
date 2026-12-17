@@ -10,14 +10,14 @@ require (
 	github.com/go-logr/logr v1.4.4
 	github.com/google/go-cmp v0.7.0
 	github.com/stretchr/testify v1.12.1
-	go.opentelemetry.io/otel v1.48.0
-	go.opentelemetry.io/otel/log v1.48.0
-	go.opentelemetry.io/otel/metric v1.48.0
-	go.opentelemetry.io/otel/sdk v1.48.0
-	go.opentelemetry.io/otel/sdk/log v1.48.0
+	go.opentelemetry.io/otel v1.91375.4
+	go.opentelemetry.io/otel/log v1.91375.4
+	go.opentelemetry.io/otel/metric v1.91375.4
+	go.opentelemetry.io/otel/sdk v1.91375.4
+	go.opentelemetry.io/otel/sdk/log v1.91375.4
 	go.opentelemetry.io/otel/sdk/log/logtest v0.24.0
-	go.opentelemetry.io/otel/sdk/metric v1.48.0
-	go.opentelemetry.io/otel/trace v1.48.0
+	go.opentelemetry.io/otel/sdk/metric v1.91375.4
+	go.opentelemetry.io/otel/trace v1.91375.4
 	go.opentelemetry.io/proto/otlp v1.12.0
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261208174415-ec42e8b014cb
 	google.golang.org/grpc v1.86.0
