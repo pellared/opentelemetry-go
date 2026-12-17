@@ -10,16 +10,16 @@ require (
 	github.com/google/go-cmp v0.7.0
 	github.com/openzipkin/zipkin-go v0.4.3
 	github.com/stretchr/testify v1.12.1
-	go.opentelemetry.io/otel v1.48.0
-	go.opentelemetry.io/otel/sdk v1.48.0
-	go.opentelemetry.io/otel/trace v1.48.0
+	go.opentelemetry.io/otel v1.91375.4
+	go.opentelemetry.io/otel/sdk v1.91375.4
+	go.opentelemetry.io/otel/trace v1.91375.4
 )
 
 require (
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
-	go.opentelemetry.io/otel/log v1.48.0 // indirect
-	go.opentelemetry.io/otel/metric v1.48.0 // indirect
+	go.opentelemetry.io/otel/log v1.91375.4 // indirect
+	go.opentelemetry.io/otel/metric v1.91375.4 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
 	golang.org/x/sys v0.51.0 // indirect
 )
