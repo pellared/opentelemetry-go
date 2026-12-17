@@ -61,6 +61,19 @@ with further details in the [versioning policy](VERSIONING.md).
 <!-- Released section -->
 <!-- Don't change this section unless doing release -->
 
+## [1.91376.3/0.91376.2] - 2026-12-17
+
+This synthetic coordinated release prepares a stable root draft and the first release of a separately versioned experimental module set.
+
+### Stable OpenTelemetry Go
+
+- Prepare go.opentelemetry.io/otel at v1.91376.3.
+
+### Initial release of the experimental fixture set
+
+- Release go.opentelemetry.io/otel/sdk/trace/releasefixture at its initial version, v0.91376.2.
+- Keep the version already assigned when the experimental-release-fixture module set was registered. The new changelog section records its first release.
+
 ## [0.91376.1] - 2026-12-17
 
 ### Initial release in the experimental metrics set
