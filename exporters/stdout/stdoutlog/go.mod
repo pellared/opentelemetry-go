@@ -12,7 +12,7 @@ require (
 	go.opentelemetry.io/otel/metric v1.91375.4
 	go.opentelemetry.io/otel/sdk v1.91375.4
 	go.opentelemetry.io/otel/sdk/log v1.91375.4
-	go.opentelemetry.io/otel/sdk/log/logtest v0.24.0
+	go.opentelemetry.io/otel/sdk/log/logtest v0.91375.5
 	go.opentelemetry.io/otel/sdk/metric v1.91375.4
 	go.opentelemetry.io/otel/trace v1.91375.4
 )
